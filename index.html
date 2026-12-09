@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaipur Pink City Cab Tour</title>
+<meta name="claude:search" content="A Jaipur taxi and tour company website that works like a mobile app: browse sightseeing and Rajasthan tour packages, pick a cab, add trips to a bag and book through a ready-made WhatsApp message. Clean, minimal white design with a rose accent with real photos of Hawa Mahal, Amber Fort and other landmarks, Google reviews, a custom tour builder and contact details. Also a travel agency site, cab booking app, tour package shop.">
+<meta name="theme-color" content="#5b1132">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium, minimal — a boutique Jaipur chauffeur service.
+   IDEA: a palace pass + shopping app: packages are products, the trip bag is the cart, WhatsApp is checkout.
+   PICTURE: real Hawa Mahal framed in a jharokha arch, a pink cab rolling along the road beneath.
+   COLOUR and TYPE: white and soft blush, near-black ink, one rose accent; Marcellus titles, Mukta text.
+   LAYOUT: app bar + bottom tabs on phones, full website nav on desktop; one view at a time, hash routed. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121012);--card:light-dark(#ffffff,#1b1719);--ink:light-dark(#1c1417,#f4eef0);--mute:light-dark(#6e6468,#b5a9ae);--line:light-dark(#ece6e8,#2e2629);--pink:light-dark(#b23a5c,#e48aa4);--pink2:light-dark(#faf3f5,#241a1e);--mar:#1c1417;--gold:#b8893b;--gold2:light-dark(#faf6ef,#221d16);--wa:#1e9e50;--soft:light-dark(#f7f4f5,#18141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:22px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(34px,5vw,72px) max(5vw,16px)}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+ <symbol id="i-pack" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3h-3M6 19H3v-3"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="16.5" cy="16" r="1.8"/><path d="M5 11h14"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-fort" viewBox="0 0 24 24"><path d="M3 21V9h3V6h2v3h2V4h4v5h2V6h2v3h3v12z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></symbol>
+ <symbol id="i-dome" viewBox="0 0 24 24"><path d="M12 2v2M7 11a5 5 0 0 1 10 0"/><path d="M5 11h14v2H5zM6 13v8h12v-8"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
+ <symbol id="i-plane" viewBox="0 0 24 24"><path d="m3 13 7-2 4-7h2l-1.5 7 5.5 1.5V14l-5.5 1L16 21h-2l-4-6-7-1z"/></symbol>
+ <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5.5 4-5.5 6s2 2 5.5 1 5.5 1 5.5-1-2.5-6-5.5-6z"/></symbol>
+ <symbol id="i-om" viewBox="0 0 24 24"><path d="M12 3c-1 2-4 4-4 7a4 4 0 0 0 8 0c0-3-3-5-4-7z"/><path d="M6 21h12M8 21v-4h8v4"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 7V4M5 11 3 9M19 11l2-2"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+ <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4h6l1 9H7z"/><path d="M5 13h12v4H5zM7 17v4M15 17v4"/></symbol>
+ <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10"/><path d="M14 8h2l2 2v7a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+ <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 20c-4 0-8-2-9-5 3 0 5 1 6 2-1-3 0-7 3-10 3 3 4 7 3 10 1-1 3-2 6-2-1 3-5 5-9 5z"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:linear-gradient(90deg,#ffffff 0%,#fff 30%,#ffe3ea 100%);color:var(--mar);border-bottom:2px solid #f6c3cf;box-shadow:0 6px 24px #d9607d22}
+:root[data-theme=dark] .top{background:linear-gradient(90deg,#fff 0%,#fff 30%,#ffd6e0 100%)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:6px max(4vw,14px);max-width:1320px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{height:66px;width:auto;display:block}
+.brand .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{white-space:nowrap;padding:9px 11px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;color:var(--mar)}
+.nav a:hover{background:#fbe1e6}.nav a.on{background:var(--pink);color:#fff}
+.ib{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1.5px solid #f6c3cf;background:#fff;color:var(--mar);cursor:pointer;text-decoration:none;flex:none}
+.ib em{position:absolute;top:3px;right:3px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#3a1600;font:800 11px/18px Mukta;font-style:normal;text-align:center;padding:0 4px}
+.ib em:empty,.ib em[data-n="0"]{display:none}
+.callTop{display:flex;align-items:center;gap:8px;background:var(--gold);color:#3a1600;font-weight:800;padding:0 16px;height:44px;border-radius:12px;text-decoration:none;white-space:nowrap}
+.menuBtn{display:none}
+@media(max-width:1220px){.nav{display:none}.menuBtn{display:grid}.acts{margin-left:auto}}
+@media(max-width:560px){.callTop span,.acts>a[href="#saved"]{display:none}.callTop{padding:0;width:44px;justify-content:center}.top .wrap{gap:8px}.brand img{height:48px}}
+.acts{display:flex;gap:8px;align-items:center}
+.drawer{position:fixed;inset:0;z-index:60;display:none}.drawer.open{display:block}
+.drawer .ov{position:absolute;inset:0;background:#1a050d99}
+.drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(320px,86vw);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:4px;animation:slideL .25s ease-out;overflow:auto}
+@keyframes slideL{from{transform:translateX(100%)}}
+.drawer aside a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:600}
+.drawer aside a:hover,.drawer aside a.on{background:var(--pink2);color:var(--pink)}
+.tabs{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #5b113218}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute);padding:4px 0;position:relative;min-height:44px}
+.tabs a.on{color:var(--pink)}.tabs a.on::before{content:"";position:absolute;top:-6px;width:28px;height:3px;border-radius:3px;background:var(--pink)}
+.tabs .ico{width:23px;height:23px}
+.tabs em{position:absolute;top:0;left:calc(50% + 6px);background:var(--gold);color:#3a1600;border-radius:9px;font:800 10px/16px Mukta;font-style:normal;padding:0 5px}.tabs em[data-n="0"]{display:none}
+@media(max-width:860px){.tabs{display:flex}body{padding-bottom:76px}.waFab{bottom:88px!important}}
+.waFab{position:fixed;right:16px;bottom:22px;z-index:44;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0d6b3355;animation:pulse 2.4s infinite}
+.waFab .ico{width:30px;height:30px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #1faa5366,0 10px 26px #0d6b3355}50%{box-shadow:0 0 0 12px #1faa5300,0 10px 26px #0d6b3355}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#home"><img src="img/logo.webp" alt="Jaipur Pink City Cab Tour logo" width="104" height="58"><span class="sr">Jaipur Pink City Cab Tour</span></a>
+ <nav class="nav" aria-label="Main" id="nav"></nav>
+ <div class="acts">
+  <a class="ib" href="#saved" aria-label="Saved packages"><svg class="ico"><use href="#i-heart"/></svg><em class="sCount" data-n="0">0</em></a>
+  <a class="ib" href="#trip" aria-label="Trip bag"><svg class="ico"><use href="#i-bag"/></svg><em class="bCount" data-n="0">0</em></a>
+  <a class="callTop" href="tel:+916375430250"><svg class="ico"><use href="#i-phone"/></svg><span>063754 30250</span></a>
+  <button class="ib menuBtn" id="menuBtn" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+ </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="ov" data-close></div><aside aria-label="Menu" id="drawerNav"></aside></div>
+<nav class="tabs" aria-label="App tabs" id="tabs"></nav>
+<a class="waFab" id="waFab" href="https://wa.me/916375430250?text=Namaste%20Dinesh%20ji%2C%20I%20want%20to%20book%20a%20Jaipur%20cab%20tour." aria-label="Chat on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+
+<style>
+.view{display:none;animation:vIn .4s ease-out}.view.on{display:block}
+@keyframes vIn{from{opacity:0;transform:translateY(14px)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:14px;border:0;cursor:pointer;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.bp{background:linear-gradient(135deg,#e7738e,#c0405f);color:#fff;box-shadow:0 10px 24px #d9607d44}
+.bw{background:var(--wa);color:#fff}.bg{background:var(--gold);color:#3a1600}.bo{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.bm{background:var(--mar);color:#fff}
+.sh{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:10px 0 0}
+.note{font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--pink2);color:var(--pink);font-weight:700;font-size:13px;white-space:nowrap}
+.jali{background-image:radial-gradient(circle at 50% 50%,transparent 5px,color-mix(in srgb,var(--pink) 14%,transparent) 5.5px,transparent 7px),radial-gradient(circle at 0 0,color-mix(in srgb,var(--gold) 22%,transparent) 2px,transparent 2.5px);background-size:22px 22px}
+/* hero */
+.hero{position:relative;background:linear-gradient(165deg,#ffffff 0%,#fff0f3 35%,#ffd3dd 75%,#f7aebf 100%);color:#3a0a1d;overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(170deg,#3a1023,#5b1132 60%,#7d2343)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(170deg,#3a1023,#5b1132 60%,#7d2343)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px) 120px;position:relative;z-index:2}
+.hero h1{font-size:clamp(36px,5.6vw,68px);color:var(--mar)}
+:root[data-theme=dark] .hero h1{color:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#fff}}
+.hero h1 .rot{display:block;color:#c0405f;white-space:nowrap;height:1.12em;overflow:hidden}
+:root[data-theme=dark] .hero h1 .rot{color:#ffb3c4;text-shadow:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1 .rot{color:#ffb3c4;text-shadow:none}}
+.rot span{display:inline-block;animation:rIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rIn{from{opacity:0;transform:translateY(30px) rotateX(60deg)}}
+.hero p.lead{color:inherit;opacity:.88}
+:root[data-theme=dark] .hero{color:#fbe9ee}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#fbe9ee}}
+.heroBtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-weight:700}
+.trust span{display:flex;align-items:center;gap:7px}.trust .ico{color:var(--mar)}
+.stars{color:var(--gold);letter-spacing:2px}
+.arch{position:relative;aspect-ratio:4/4.6;max-height:560px;justify-self:center;width:100%;max-width:480px}
+.arch .frame{position:absolute;inset:0;border-radius:50% 50% 22px 22px/36% 36% 22px 22px;overflow:hidden;border:8px solid #fff4f0;box-shadow:0 30px 60px #5b113255,inset 0 0 0 3px var(--gold)}
+.arch .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translateY(-10px)}}
+.arch .badge{position:absolute;background:var(--card);color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px #3a0a1d33;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.arch .badge .ico{color:var(--pink);width:26px;height:26px}
+.arch .b1{left:-14px;top:22%}.arch .b2{right:-12px;bottom:14%}
+.badge small{display:block;color:var(--mute);font-weight:500}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.road{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:1}
+.road svg{width:100%;height:100%;display:block}
+.cab{position:absolute;bottom:22px;left:-200px;width:170px;animation:drive 11s linear infinite;z-index:3}
+.cab2{width:120px;bottom:40px;animation-duration:16s;animation-delay:-7s;opacity:.85}
+@keyframes drive{to{left:110%}}
+.cab .wh{transform-origin:center;transform-box:fill-box;animation:spin .6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-bottom:110px}.arch{max-width:380px;order:2}}
+/* quick booking card */
+.qb{position:relative;z-index:5;max-width:1140px;margin:-74px auto 0;padding:0 max(4vw,14px)}
+.qb form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 24px 50px #5b113222;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.fld{display:grid;gap:4px;align-content:end}.fld label{font-size:13px;font-weight:700;color:var(--mute);display:flex;gap:6px;align-items:center}.fld label .ico{width:15px;height:15px;color:var(--pink)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--pink);outline:none}
+@media(max-width:900px){.qb form{grid-template-columns:1fr 1fr}.qb .btn{grid-column:1/-1}}
+</style>
+<main>
+<section class="view" id="v-home" data-title="Home">
+ <div class="hero">
+  <div class="wrap">
+   <div>
+    <span class="chip"><svg class="ico" style="width:16px;height:16px"><use href="#i-lotus"/></svg> Padharo mhare desh</span>
+    <h1 style="margin-top:14px">Your own cab to <span class="rot" id="rot"><span>Hawa Mahal</span></span></h1>
+    <p class="lead">Jaipur sightseeing and Rajasthan tours with a local driver who knows every fort, bazaar and short-cut. Pick a package, choose your car and book on WhatsApp in a minute.</p>
+    <div class="heroBtns"><a class="btn bm" href="#packages"><svg class="ico"><use href="#i-pack"/></svg>See tour packages</a><a class="btn bw" href="https://wa.me/916375430250?text=Namaste%20Dinesh%20ji%2C%20I%20want%20to%20book%20a%20Jaipur%20cab%20tour." id="heroWa"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp now</a></div>
+    <div class="trust"><span><b class="stars">★★★★★</b> 5.0 · 54 Google reviews</span><span><svg class="ico"><use href="#i-clock"/></svg>Open 24 hours</span><span><svg class="ico"><use href="#i-shield"/></svg>Honest, fixed fares</span></div>
+   </div>
+   <div class="arch">
+    <div class="frame"><img src="img/hawa-tall.webp" alt="Hawa Mahal, the Palace of Winds, Jaipur" width="663" height="860"></div>
+    <div class="badge b1"><svg class="ico"><use href="#i-star"/></svg><span>5.0 rating<small>Google Maps</small></span></div>
+    <div class="badge b2"><svg class="ico"><use href="#i-car"/></svg><span>Sedan · SUV · Innova<small>Tempo Traveller too</small></span></div>
+   </div>
+  </div>
+ </div>
+ <div class="qb"><form id="quick" autocomplete="on">
+  <div class="fld"><label for="qPkg"><svg class="ico"><use href="#i-pack"/></svg>Tour</label><select id="qPkg"></select></div>
+  <div class="fld"><label for="qCab"><svg class="ico"><use href="#i-car"/></svg>Car</label><select id="qCab"></select></div>
+  <div class="fld"><label for="qDate"><svg class="ico"><use href="#i-cal"/></svg>Date</label><input type="date" id="qDate"></div>
+  <div class="fld"><label for="qPax"><svg class="ico"><use href="#i-user"/></svg>Travellers</label><input type="number" id="qPax" min="1" max="40" value="2" inputmode="numeric"></div>
+  <button class="btn bp" type="submit">Check fare <svg class="ico"><use href="#i-arrow"/></svg></button>
+ </form></div>
+
+<style>
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.cat{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;padding:14px 8px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;text-align:center;transition:transform .2s,border-color .2s}
+.cat:hover,.cat.on{transform:translateY(-3px);border-color:var(--pink);color:var(--pink)}
+.cat i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--pink2);color:var(--pink)}.cat i .ico{width:28px;height:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 22px 44px #5b113226}
+.pc::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff55 50%,transparent 60%) 200% 0/250% 100% no-repeat;transition:background-position .9s}
+.pc:hover::after{background-position:-50% 0}
+.pc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--pink2)}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.pc:hover .ph img{transform:scale(1.07)}
+.pc .tag{position:absolute;left:12px;top:12px;background:var(--gold);color:#3a1600;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.pc .dur{position:absolute;left:12px;bottom:12px;background:#2a0c18cc;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}.pc .dur .ico{width:15px;height:15px}
+.hb{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;border:0;background:#fffe;color:var(--pink);display:grid;place-items:center;cursor:pointer}
+.hb.on svg{fill:var(--pink)}
+.pc .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc h3{font-size:21px}.pc .pl{font-size:14px;color:var(--mute)}
+.pc .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.pr{font-weight:800;font-size:22px;color:var(--pink);white-space:nowrap}.pr small{display:block;font-size:12px;color:var(--mute);font-weight:600;line-height:1}
+.mini{min-height:42px;padding:0 14px;border-radius:12px;font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fe{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.fe i{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:var(--gold2);color:#b86e08;margin-bottom:10px}.fe i .ico{width:26px;height:26px}
+.fe b{font-size:18px;display:block}.fe p{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}}@media(max-width:480px){.feat{grid-template-columns:1fr}}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip>*{flex:none;scroll-snap-align:start}
+.plc{width:220px;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4;text-decoration:none;color:#fff;background:#2a0c18}
+.plc img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform .5s}.plc:hover img{transform:scale(1.06)}
+.plc span{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,#2a0c18e6);font:400 21px/1.1 Marcellus,serif}
+.plc span small{display:block;font:600 13px Mukta;opacity:.85;margin-top:2px}
+.sbtn{display:flex;gap:8px}.sbtn button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.cta{background:var(--mar);color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;position:relative;overflow:hidden}
+.cta h2{color:#fff}.cta p{opacity:.85;margin:8px 0 0}
+.cta .ph{border-radius:20px;overflow:hidden;aspect-ratio:16/10}.cta .ph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.cta{grid-template-columns:1fr}}
+</style>
+ <section class="band"><div class="wrap">
+  <div class="sh"><div><h2>Choose your kind of trip</h2><p class="lead">Royal Jaipur in a day, a temple darshan, a tiger safari or the whole of Rajasthan.</p></div></div>
+  <div class="cats" id="homeCats"></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><h2>Most booked packages</h2><p class="lead">Fares are per cab, not per person — bring the whole family.</p></div><a class="btn bo" href="#packages">All packages <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  <div class="grid" id="homePk"></div>
+  <p class="note" style="margin-top:14px">Fares shown are starting prices for a sedan and are a guide; the final fare is confirmed on WhatsApp before you travel.</p>
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap">
+  <div class="sh"><div><h2>Why travellers ride with Dinesh ji</h2><p class="lead">What our Google reviewers keep mentioning, in four lines.</p></div></div>
+  <div class="feat">
+   <div class="fe"><i><svg class="ico"><use href="#i-shield"/></svg></i><b>Honest and patient</b><p>No shop commissions pushed on you, no rush. Your day, your pace.</p></div>
+   <div class="fe"><i><svg class="ico"><use href="#i-fort"/></svg></i><b>Deep Jaipur knowledge</b><p>The best routes, timings and photo spots across forts and bazaars.</p></div>
+   <div class="fe"><i><svg class="ico"><use href="#i-car"/></svg></i><b>Every kind of car</b><p>Sedan, Ertiga, Innova Crysta and Tempo Traveller for groups.</p></div>
+   <div class="fe"><i><svg class="ico"><use href="#i-clock"/></svg></i><b>24 × 7 pickup</b><p>Hotels, airport, railway and bus stand — early flights included.</p></div>
+  </div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <div class="sh"><div><h2>Places we will take you</h2><p class="lead">Tap a place to add it to your own custom tour.</p></div><div class="sbtn"><button type="button" data-sc="-1" aria-label="Previous places"><svg class="ico"><use href="#i-back"/></svg></button><button type="button" data-sc="1" aria-label="Next places"><svg class="ico"><use href="#i-arrow"/></svg></button></div></div>
+  <div class="strip" id="homePlaces"></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><h2>What guests say</h2><p class="lead"><b class="stars">★★★★★</b> 5.0 from 54 reviews on Google Maps.</p></div><a class="btn bo" href="#reviews">Read reviews <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  <div class="rvs" id="homeRv"></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="cta">
+  <div><h2>Make your own Jaipur plan</h2><p>Tell us the places, the date and the number of people. We reply on WhatsApp with the fare and a driver, usually within minutes.</p><div class="heroBtns"><a class="btn bg" href="#book">Book a cab</a><a class="btn bw" href="#places">Build custom tour</a></div></div>
+  <div class="ph"><img src="img/amber.webp" alt="Amber Fort above Maota Lake" loading="lazy" width="1200" height="748"></div>
+ </div></div></section>
+</section>
+
+<style>
+.ptop{background:var(--mar);color:#fff;position:relative;overflow:hidden}
+.ptop .wrap{padding:clamp(26px,4vw,52px) max(5vw,16px);position:relative;z-index:1}
+.ptop h1{font-size:clamp(34px,5vw,56px)}.ptop p{opacity:.85;max-width:60ch;margin:8px 0 0;font-size:17px}
+.ptop::after{content:"";position:absolute;right:-40px;bottom:-60px;width:320px;height:320px;border-radius:50%;border:40px solid #d9607d33;box-shadow:0 0 0 30px #f0a43a14}
+.crumb{font-size:14px;opacity:.8;margin-bottom:6px}.crumb a{text-decoration:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tools input,.tools select{min-height:46px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px}
+.tools input{flex:1 1 240px}
+.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:22px;color:var(--mute)}
+.empty .ico{width:44px;height:44px;color:var(--pink);margin:0 auto 8px}
+</style>
+<section class="view" id="v-packages" data-title="Packages">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Packages</div><h1>Tour packages</h1><p>Jaipur sightseeing, Rajasthan circuits, pilgrimages, safaris and transfers. Every fare includes car, driver, fuel and driver allowance.</p></div></div>
+ <div class="band"><div class="wrap">
+  <div class="cats" id="pkCats"></div>
+  <div class="tools"><input type="search" id="pkQ" placeholder="Search Amber, Pushkar, Agra…" aria-label="Search packages"><select id="pkSort" aria-label="Sort packages"><option value="pop">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="days">Shortest first</option></select></div>
+  <p class="note" id="pkCount" style="margin:0 0 12px"></p>
+  <div class="grid" id="pkGrid"></div>
+  <p class="note" style="margin-top:16px">Starting fares for a sedan, shown as a guide. Entry tickets, safari permits, tolls outside Jaipur and parking are paid at actuals unless the package says otherwise.</p>
+ </div></div>
+</section>
+
+<style>
+.pd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.pd{grid-template-columns:1fr}}
+.gal{border-radius:24px;overflow:hidden;aspect-ratio:16/9;position:relative;background:#2a0c18}
+.gal img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.thumbs button{flex:none;width:96px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:none}
+.thumbs button.on{border-color:var(--pink)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.itin{list-style:none;padding:0;margin:0;border-left:3px solid var(--pink2);margin-left:10px}
+.itin li{position:relative;padding:0 0 18px 24px}.itin li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--pink2)}
+.itin b{display:block;font-size:17px}.itin span{color:var(--mute)}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;list-style:none;padding:0;margin:0}
+.inc li{display:flex;gap:8px;align-items:flex-start}.inc .ico{color:var(--wa);margin-top:3px;width:18px;height:18px}
+.inc.no .ico{color:#c0405f}
+@media(max-width:520px){.inc{grid-template-columns:1fr}}
+.buy{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 20px 40px #5b11321a;display:grid;gap:12px}
+.cabPick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cabPick label{border:1.5px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;display:grid;gap:2px;font-size:14px}
+.cabPick input{position:absolute;opacity:0}
+.cabPick label:has(input:checked){border-color:var(--pink);background:var(--pink2)}
+.cabPick label:has(input:focus-visible){outline:3px solid var(--gold)}
+.cabPick b{font-size:15px}.cabPick span{color:var(--mute)}
+.total{display:flex;justify-content:space-between;align-items:end;padding-top:10px;border-top:1px dashed var(--line)}
+.total .pr{font-size:30px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:20px}
+.box h3{margin-bottom:12px}
+</style>
+<section class="view" id="v-pkg" data-title="Package"><div id="pkgBody"></div></section>
+
+<style>
+.cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.cb{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.cb .art{background:linear-gradient(160deg,var(--pink2),var(--gold2));padding:18px 10px 6px;display:grid;place-items:center}
+.cb .art svg{width:100%;max-width:240px;height:auto}
+.cb .bd{padding:18px;display:grid;gap:10px;flex:1}
+.spec{display:flex;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px;font-weight:600}.spec span{display:flex;gap:5px;align-items:center}.spec .ico{width:17px;height:17px;color:var(--pink)}
+.rates{width:100%;border-collapse:collapse;font-size:15px}
+.rates td{padding:6px 0;border-bottom:1px dashed var(--line)}.rates td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:24px}
+.calc .out{background:var(--pink2);border-radius:16px;padding:10px 14px}.calc .out b{font-size:28px;color:var(--pink);display:block;line-height:1.1}
+@media(max-width:820px){.calc{grid-template-columns:1fr 1fr}.calc .out{grid-column:1/-1}}
+</style>
+<section class="view" id="v-cabs" data-title="Cabs">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Cabs</div><h1>Our cabs</h1><p>Clean, air-conditioned cars with a local driver. Pick by group size and luggage.</p></div></div>
+ <div class="band"><div class="wrap">
+  <form class="calc" id="calc"><div class="fld"><label for="cKm">Distance (km)</label><input type="number" id="cKm" value="250" min="10" inputmode="numeric"></div><div class="fld"><label for="cDays">Days</label><input type="number" id="cDays" value="1" min="1" inputmode="numeric"></div><div class="fld"><label for="cCab">Car</label><select id="cCab"></select></div><div class="out" aria-live="polite"><span class="note">Estimated outstation fare</span><b id="cOut">—</b><span class="note" id="cNote"></span></div></form>
+  <div class="cabs" id="cabGrid"></div>
+  <p class="note" style="margin-top:16px">Rates are a guide for planning. Outstation trips count a minimum of 250 km per day; tolls, state tax and parking extra. Exact fare confirmed on WhatsApp.</p>
+ </div></div>
+</section>
+
+<style>
+.plg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pk{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.pk.on{border-color:var(--pink);transform:translateY(-3px)}
+.pk .ph{aspect-ratio:3/2;overflow:hidden}.pk img{width:100%;height:100%;object-fit:cover}
+.pk .bd{padding:14px;display:grid;gap:6px;flex:1}.pk p{margin:0;color:var(--mute);font-size:15px}
+.pk button{margin-top:auto}
+.pk.on .addP{background:var(--pink);color:#fff;border-color:var(--pink)}
+.planBar{position:sticky;bottom:12px;z-index:30;margin-top:20px;background:var(--mar);color:#fff;border-radius:20px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 16px 36px #3a0a2055}
+@media(max-width:860px){.planBar{bottom:86px}}
+</style>
+<section class="view" id="v-places" data-title="Places">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Places</div><h1>Places &amp; custom tour</h1><p>Tap the places you want to see. We plan the route and send you a fare.</p></div></div>
+ <div class="band"><div class="wrap">
+  <div class="plg" id="plGrid"></div>
+  <div class="planBar" id="planBar"><span id="planTxt">No places picked yet</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn bo mini" type="button" id="planClear" style="color:#fff;border-color:#ffffff55">Clear</button><a class="btn bw mini" id="planWa" href="#"><svg class="ico"><use href="#i-wa"/></svg>Get fare on WhatsApp</a></span></div>
+ </div></div>
+</section>
+
+<style>
+.rvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.rv .who{display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.rv .who b{display:block}.rv .who small{color:var(--mute)}
+.rv p{margin:0}.rv .tr{font-size:12px;color:var(--mute)}
+.rv .own{background:var(--pink2);border-radius:12px;padding:8px 10px;font-size:14px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:22px}
+.score .big{font:400 64px/1 Marcellus,serif;color:var(--pink)}
+.bars{display:grid;gap:6px}.bars div{display:grid;grid-template-columns:16px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:14px}
+.bars i{height:9px;border-radius:9px;background:var(--pink2);overflow:hidden}.bars i b{display:block;height:100%;background:var(--gold);border-radius:9px}
+@media(max-width:520px){.score{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-reviews" data-title="Reviews">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Reviews</div><h1>Guest reviews</h1><p>Real reviews from our Google Maps listing, shown as written by the guests.</p></div></div>
+ <div class="band"><div class="wrap">
+  <div class="score"><div><div class="big">5.0</div><div class="stars" style="font-size:20px">★★★★★</div><div class="note">54 reviews on Google</div></div>
+   <div><div class="bars"><div>5<i><b style="width:100%"></b></i>54</div><div>4<i><b style="width:0"></b></i>0</div><div>3<i><b style="width:0"></b></i>0</div><div>2<i><b style="width:0"></b></i>0</div><div>1<i><b style="width:0"></b></i>0</div></div>
+   <div class="heroBtns" style="margin-top:14px"><a class="btn bp mini" href="https://www.google.com/maps/search/?api=1&query=Jaipur+Pink+City+cap+tour+Adarsh+Nagar+Jaipur"><svg class="ico"><use href="#i-star"/></svg>Write a review on Google</a></div></div></div>
+  <div class="tools" id="rvTags"></div>
+  <div class="rvs" id="rvGrid"></div>
+ </div></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.ab{border-radius:24px;overflow:hidden;aspect-ratio:4/3}.ab img{width:100%;height:100%;object-fit:cover}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.nums div{background:var(--pink2);border-radius:18px;padding:14px}.nums b{font:400 34px/1 Marcellus,serif;color:var(--pink);display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;right:14px;top:8px;font:400 40px Marcellus,serif;color:var(--pink2)}
+.steps .ico{width:30px;height:30px;color:var(--pink)}.steps b{display:block;margin-top:6px;font-size:17px}.steps p{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:10px}
+details.q summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.q summary::after{content:"+";color:var(--pink);font-size:24px;line-height:1}details.q[open] summary::after{content:"–"}
+details.q p{margin:0 0 14px;color:var(--mute)}
+</style>
+<section class="view" id="v-about" data-title="About">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › About</div><h1>About us</h1><p>A local Jaipur cab and tour service near Pink Square Mall, Adarsh Nagar.</p></div></div>
+ <div class="band"><div class="wrap two">
+  <div><h2>Jaipur, shown by someone who lives here</h2><p class="lead">Jaipur Pink City Cab Tour is run by Dinesh ji and his team of drivers. Guests book us for one reason more than any other: we treat them like family — patient at every stop, honest about prices, and keen to fit in as many sights as the day allows.</p><p class="lead">From a half-day old-city ride to a week across Jodhpur, Jaisalmer and Udaipur, you get one driver, one fixed fare and one WhatsApp number to call.</p>
+   <div class="nums"><div><b>5.0</b>Google rating</div><div><b>54</b>reviews</div><div><b>24×7</b>pickup</div></div></div>
+  <div class="ab"><img src="img/citypalace.webp" alt="City Palace complex, Jaipur" loading="lazy" width="1200" height="673"></div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="margin-bottom:20px">How booking works</h2>
+  <div class="steps"><div><svg class="ico"><use href="#i-pack"/></svg><b>Pick a tour</b><p>Choose a package or tap places for a custom tour.</p></div><div><svg class="ico"><use href="#i-car"/></svg><b>Choose your car</b><p>Sedan, SUV, Innova or Tempo Traveller.</p></div><div><svg class="ico"><use href="#i-wa"/></svg><b>Send on WhatsApp</b><p>Your booking message is written for you.</p></div><div><svg class="ico"><use href="#i-check"/></svg><b>Get confirmed</b><p>We reply with fare and driver details.</p></div></div>
+ </div></div>
+ <div class="band" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <h2 style="margin-bottom:18px">Questions guests ask</h2>
+  <div id="faq"></div>
+ </div></div>
+</section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+.ci{display:grid;gap:12px}
+.ci a,.ci div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none}
+.ci i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--pink2);color:var(--pink);flex:none}
+.ci b{display:block}.ci span{color:var(--mute)}
+.mapc{border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/11;background:var(--pink2)}
+.mapc svg{width:100%;height:100%;display:block}
+.mapc a{position:absolute;left:14px;bottom:14px}
+</style>
+<section class="view" id="v-contact" data-title="Contact">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Contact</div><h1>Contact &amp; directions</h1><p>Call, WhatsApp or drop in. We are open 24 hours.</p></div></div>
+ <div class="band"><div class="wrap ct">
+  <div class="ci">
+   <a href="tel:+916375430250"><i><svg class="ico"><use href="#i-phone"/></svg></i><span><b>Call 063754 30250</b>+91 63754 30250 · any time</span></a>
+   <a href="https://wa.me/916375430250"><i style="background:#dff5e7;color:var(--wa)"><svg class="ico"><use href="#i-wa"/></svg></i><span><b>WhatsApp</b>Fastest way to book and get a fare</span></a>
+   <div><i><svg class="ico"><use href="#i-pin"/></svg></i><span><b>Address</b>Near Pink Square Mall, Janta Colony, Adarsh Nagar, Jaipur, Rajasthan 302004 · Plus code WR4J+XM</span></div>
+   <div><i><svg class="ico"><use href="#i-clock"/></svg></i><span><b>Hours</b>Open 24 hours, all days</span></div>
+  </div>
+  <div class="mapc">
+   <svg viewBox="0 0 600 410" aria-label="Map sketch of the office near Pink Square Mall, Adarsh Nagar"><rect width="600" height="410" fill="var(--pink2)"/><g stroke="var(--card)" stroke-width="18" fill="none" stroke-linecap="round"><path d="M-10 150 Q200 130 610 180"/><path d="M180 -10 Q200 200 160 420"/><path d="M380 -10 L420 420"/><path d="M-10 320 L610 300"/></g><g fill="var(--mute)" font-family="Mukta" font-size="15" font-weight="700"><text x="20" y="128">Janta Colony</text><text x="430" y="150">Raja Park side</text><text x="200" y="390">Adarsh Nagar</text><text x="440" y="285">Tonk Road →</text></g><rect x="300" y="190" width="120" height="70" rx="10" fill="var(--gold)" opacity=".85"/><text x="360" y="230" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="14" fill="#3a1600">Pink Square</text><g transform="translate(262 178)"><path d="M0 0c-14 0-24 10-24 24 0 18 24 40 24 40s24-22 24-40C24 10 14 0 0 0z" fill="var(--pink)"/><circle cy="24" r="9" fill="#fff"/></g></svg>
+   <a class="btn bm mini" href="https://www.google.com/maps/search/?api=1&query=Jaipur+Pink+City+cap+tour+Adarsh+Nagar+Jaipur"><svg class="ico"><use href="#i-pin"/></svg>Open in Google Maps</a>
+  </div>
+ </div></div>
+</section>
+
+<style>
+.bk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+.bk form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk form .full{grid-column:1/-1}
+@media(max-width:520px){.bk form{grid-template-columns:1fr}}
+.prev{background:#e9f7ee;color:#103a20;border-radius:24px;padding:18px;position:sticky;top:84px}
+:root[data-theme=dark] .prev{background:#10261a;color:#d9f5e3}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .prev{background:#10261a;color:#d9f5e3}}
+.bubble{background:#fff;color:#1a2a20;border-radius:16px 16px 16px 4px;padding:12px 14px;white-space:pre-wrap;font-size:15px;box-shadow:0 4px 12px #0001;margin:10px 0;max-height:360px;overflow:auto}
+:root[data-theme=dark] .bubble{background:#1d3a2a;color:#e8fff0}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bubble{background:#1d3a2a;color:#e8fff0}}
+.err{color:#c0405f;font-size:14px;min-height:1em}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--mar);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.bagI{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:12px}
+.bagI img{width:96px;height:72px;border-radius:12px;object-fit:cover}
+.bagI .meta{font-size:14px;color:var(--mute)}
+.qty{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.qty select,.qty input{min-height:38px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 8px;font-size:15px}
+.rm{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;color:#c0405f}
+@media(max-width:520px){.bagI{grid-template-columns:72px minmax(0,1fr)}.bagI img{width:72px;height:60px}.bagI .rm{grid-column:2;justify-self:end}}
+</style>
+<section class="view" id="v-book" data-title="Book">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Book</div><h1>Book a cab</h1><p>Fill in the details. We write your WhatsApp message — just press send.</p></div></div>
+ <div class="band"><div class="wrap bk">
+  <form id="bkForm" novalidate>
+   <div class="fld"><label for="bName"><svg class="ico"><use href="#i-user"/></svg>Your name</label><input id="bName" autocomplete="name" placeholder="Name"></div>
+   <div class="fld"><label for="bPhone"><svg class="ico"><use href="#i-phone"/></svg>Mobile</label><input id="bPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile"></div>
+   <div class="fld full"><label for="bPkg"><svg class="ico"><use href="#i-pack"/></svg>Tour or service</label><select id="bPkg"></select></div>
+   <div class="fld"><label for="bCab"><svg class="ico"><use href="#i-car"/></svg>Car</label><select id="bCab"></select></div>
+   <div class="fld"><label for="bPax"><svg class="ico"><use href="#i-user"/></svg>Travellers</label><input id="bPax" type="number" min="1" max="40" value="2" inputmode="numeric"></div>
+   <div class="fld"><label for="bDate"><svg class="ico"><use href="#i-cal"/></svg>Date</label><input id="bDate" type="date"></div>
+   <div class="fld"><label for="bTime"><svg class="ico"><use href="#i-clock"/></svg>Pickup time</label><input id="bTime" type="time" value="09:00"></div>
+   <div class="fld full"><label for="bPick"><svg class="ico"><use href="#i-pin"/></svg>Pickup point</label><input id="bPick" placeholder="Hotel name, airport, railway station…"></div>
+   <div class="fld full"><label for="bNote">Anything else</label><textarea id="bNote" placeholder="Child seat, extra stops, language…"></textarea></div>
+   <div class="full err" id="bErr" role="alert"></div>
+   <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn bp" type="submit"><svg class="ico"><use href="#i-check"/></svg>Prepare booking</button><button class="btn bo" type="button" id="bReset">Clear</button></div>
+  </form>
+  <aside class="prev" aria-live="polite">
+   <b style="display:flex;gap:8px;align-items:center"><svg class="ico" style="color:var(--wa)"><use href="#i-wa"/></svg>Your WhatsApp message</b>
+   <div class="bubble" id="bMsg">Fill the form and your message appears here.</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn bw" id="bWa" href="https://wa.me/916375430250"><svg class="ico"><use href="#i-wa"/></svg>Send on WhatsApp</a><a class="btn bo" id="bSms" href="sms:+916375430250">SMS</a><button class="btn bo" type="button" id="bCopy"><svg class="ico"><use href="#i-copy"/></svg>Copy</button></div>
+   <p class="note" style="color:inherit;opacity:.75">Opens WhatsApp to +91 63754 30250 with this text. If it does not open, copy the message and send it to that number.</p>
+  </aside>
+ </div></div>
+</section>
+
+<section class="view" id="v-trip" data-title="Trip bag">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Trip bag</div><h1>Your trip bag</h1><p>Everything you have added. Send it all to us in one WhatsApp message.</p></div></div>
+ <div class="band"><div class="wrap bk">
+  <div id="bagList"></div>
+  <aside class="buy" id="bagSum"></aside>
+ </div></div>
+</section>
+
+<section class="view" id="v-saved" data-title="Saved">
+ <div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › Saved</div><h1>Saved packages</h1><p>Packages you marked with a heart, kept on this device.</p></div></div>
+ <div class="band"><div class="wrap"><div class="grid" id="savedGrid"></div></div></div>
+</section>
+</main>
+
+<style>
+footer{background:#2a0c18;color:#f6dfe6;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;padding:48px max(5vw,16px) 24px}
+footer h4{margin:0 0 10px;font-size:16px;color:var(--gold)}
+footer a{display:block;text-decoration:none;opacity:.85;padding:4px 0}footer a:hover{opacity:1;color:var(--gold)}
+footer .brand{display:inline-block;background:#fff;border-radius:16px;padding:8px 12px}footer .brand img{height:64px}
+footer .bot{border-top:1px solid #ffffff1a;padding:16px max(5vw,16px);font-size:13px;opacity:.75;max-width:1240px;margin:0 auto}
+footer details{margin-top:8px}footer summary{cursor:pointer}
+footer details p{font-size:12px;line-height:1.6}
+@media(max-width:820px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer>
+ <div class="wrap">
+  <div><a class="brand" href="#home" style="opacity:1"><img src="img/logo.webp" alt="Jaipur Pink City Cab Tour" width="115" height="64" loading="lazy"></a><p style="opacity:.8;max-width:38ch">Jaipur sightseeing, Rajasthan tours, airport and railway pickups — with an honest local driver. जयपुर पिंक सिटी कैप टूर.</p><a href="tel:+916375430250" style="font-weight:700;color:#fff;opacity:1">063754 30250</a></div>
+  <div><h4>Tours</h4><a href="#p-jaipur-full">Jaipur full day</a><a href="#p-jaipur-half">Half-day old city</a><a href="#p-pushkar">Ajmer &amp; Pushkar</a><a href="#p-golden">Golden Triangle</a><a href="#p-rajasthan">Royal Rajasthan</a></div>
+  <div><h4>Explore</h4><a href="#cabs">Cabs &amp; rates</a><a href="#places">Custom tour</a><a href="#reviews">Reviews</a><a href="#about">About &amp; FAQ</a></div>
+  <div><h4>Contact</h4><a href="https://wa.me/916375430250">WhatsApp</a><a href="#contact">Directions</a><a href="#book">Book a cab</a><a href="#trip">Trip bag</a></div>
+ </div>
+ <div class="bot">© <span id="yr"></span> Jaipur Pink City Cab Tour · Near Pink Square Mall, Adarsh Nagar, Jaipur 302004
+  <details><summary>Photo credits</summary><p>Photos from Wikimedia Commons: Amber Fort, City Palace, Jal Mahal, Albert Hall — A.Savin (Free Art License); Hawa Mahal, Jantar Mantar, Nahargarh, Lake Pichola Udaipur, Mehrangarh Jodhpur, Pushkar — Jakub Hałun (CC BY-SA 4.0); Hawa Mahal east facade, Patrika Gate, Birla Mandir — Chainwit. (CC BY-SA 4.0); Jaisalmer Fort — Clément Bardot (CC BY-SA 4.0); Ranthambore tiger — Giles Laurent (CC BY-SA 4.0); Taj Mahal — Yann, edited by King of Hearts (CC BY-SA 4.0); Johari Bazar — Ramesh Lalwani (CC BY 2.0). Images resized and cropped.</p></details>
+ </div>
+</footer>
+<style>
+/* premium minimal overrides */
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+.top{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:none;color:var(--ink)}
+:root[data-theme=dark] .top{background:#fff}
+.brand img{height:60px}
+.nav a{color:var(--ink);font-weight:600;border-radius:0;padding:8px 12px;position:relative;opacity:.8}
+.nav a:hover{background:none;opacity:1}
+.nav a.on{background:none;color:var(--pink);opacity:1}.nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--pink)}
+.nav a[data-h=book]{background:var(--ink);color:#fff;border-radius:10px;opacity:1;margin-left:6px}.nav a[data-h=book]::after{display:none}
+:root[data-theme=dark] .nav a{color:#1c1417}:root[data-theme=dark] .nav a[data-h=book]{color:#fff}
+.ib{border:1px solid var(--line);background:transparent;color:var(--ink)}
+:root[data-theme=dark] .ib{color:#1c1417;border-color:#e6dfe2}
+.ib em,.tabs em{background:var(--pink);color:#fff}
+.callTop{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:700}
+:root[data-theme=dark] .callTop{color:#1c1417;border-color:#e6dfe2}
+.waFab{animation:none;width:54px;height:54px;box-shadow:0 8px 20px #0000002a}
+.btn{border-radius:10px;font-weight:600;min-height:48px}
+.btn:hover{transform:none;opacity:.9}
+.bp,.bm{background:var(--ink);color:var(--bg);box-shadow:none}
+.bg{background:var(--pink);color:#fff}
+.bo{border:1px solid var(--line)}
+.chip{background:transparent;border:1px solid var(--line);color:var(--mute);font-weight:600}
+.stars{color:var(--gold)}
+.hero,:root[data-theme=dark] .hero{background:var(--bg);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:var(--bg);color:var(--ink)}:root:not([data-theme=light]) .hero h1{color:var(--ink)}}
+.hero .wrap{padding-bottom:56px}
+.hero h1,:root[data-theme=dark] .hero h1{color:var(--ink);font-size:clamp(36px,5vw,62px)}
+.hero h1 .rot,:root[data-theme=dark] .hero h1 .rot{color:var(--pink)}
+.trust{font-weight:600;color:var(--mute);gap:22px}.trust .ico{color:var(--pink)}
+.arch .frame{border:0;border-radius:240px 240px 18px 18px;box-shadow:0 24px 60px #1c141722}
+.arch .frame img{animation:none;transform:none}
+.arch .badge{border:1px solid var(--line);box-shadow:0 10px 26px #1c141714;font-weight:600}
+.arch .badge .ico{color:var(--gold)}
+.qb{margin-top:0}.qb form{box-shadow:0 14px 40px #1c141712;border-radius:16px}
+.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.cat{border:1px solid var(--line);border-radius:14px;font-weight:600}
+.cat:hover,.cat.on{transform:none;border-color:var(--ink);color:var(--ink)}
+.cat i{background:transparent;color:var(--pink);width:40px;height:40px}
+.pc{border-radius:16px}.pc:hover{transform:translateY(-3px);box-shadow:0 18px 40px #1c141714}
+.pc::after{display:none}
+.pc .tag{background:var(--card);color:var(--ink);font-weight:700;border:0}
+.pc .dur{background:#1c1417b3;font-weight:600}
+.pc .ft{border-top:1px solid var(--line)}
+.pr{color:var(--ink);font-size:20px}
+.fe{border-radius:16px}.fe i{background:transparent;color:var(--pink);width:auto;height:auto;justify-content:start}
+.plc{border-radius:16px}
+.cta{background:var(--ink);color:var(--bg);border-radius:20px}.cta h2{color:var(--bg)}
+.ptop{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line)}
+.ptop::after{display:none}
+.ptop .crumb{color:var(--mute);opacity:1}
+.gal,.box,.buy,.cb,.rv,.score,.fe,.pk,.bk form,.calc{border-radius:16px}
+.buy{box-shadow:0 14px 40px #1c141710}
+.cabPick label{border:1px solid var(--line);border-radius:10px}
+.cabPick label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.itin{border-left:1px solid var(--line)}.itin li::before{width:11px;height:11px;left:-6px;background:var(--card);border:2px solid var(--pink);box-shadow:none}
+.cb .art{background:var(--soft)}
+.calc .out{background:var(--soft)}.calc .out b{color:var(--ink)}
+.score .big{color:var(--ink)}
+.bars i{background:var(--line)}
+.nums div{background:var(--soft)}.nums b{color:var(--ink)}
+.steps div::before{color:var(--line)}
+.ci i{background:var(--soft)}
+.planBar{background:var(--ink);color:var(--bg);border-radius:14px}
+.prev{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:16px}
+:root[data-theme=dark] .prev{background:var(--soft);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .prev{background:var(--soft);color:var(--ink)}}
+.bubble{border:1px solid var(--line);box-shadow:none}
+.tabs a.on::before{height:2px}
+.av{font-weight:600}
+.rv .own{background:var(--soft)}
+footer{background:#141012}
+footer h4{color:#e9dfe3;font-weight:600;letter-spacing:.02em}
+footer a:hover{color:#fff}
+footer .bot{opacity:.6}
+.toast{background:var(--ink);color:var(--bg)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PH='916375430250';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const store={get(k,d){try{const v=localStorage.getItem('jpc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('jpc_'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const wa=t=>'https://wa.me/'+PH+'?text='+encodeURIComponent(t);
+const ico=n=>`<svg class="ico"><use href="#i-${n}"/></svg>`;
+
+const CATS=[{id:'all',n:'All',i:'lotus'},{id:'jaipur',n:'Jaipur city',i:'fort'},{id:'raj',n:'Rajasthan',i:'route'},{id:'god',n:'Pilgrimage',i:'om'},{id:'wild',n:'Safari',i:'paw'},{id:'trans',n:'Transfers',i:'plane'}];
+const CABS=[
+ {id:'sedan',n:'Sedan',m:'Swift Dzire / Etios or similar',seats:4,bags:2,km:11,day:2200,x:1,c:'#d9607d'},
+ {id:'suv',n:'SUV',m:'Maruti Ertiga or similar',seats:6,bags:3,km:14,day:2800,x:1.3,c:'#f0a43a'},
+ {id:'innova',n:'Innova Crysta',m:'Toyota Innova Crysta',seats:7,bags:4,km:18,day:3600,x:1.6,c:'#5b1132'},
+ {id:'tempo',n:'Tempo Traveller',m:'12-seater Force Tempo',seats:12,bags:8,km:24,day:5000,x:2.2,c:'#8f7aa8'}];
+const PK=[
+ {id:'jaipur-full',n:'Jaipur Full Day Sightseeing',cat:'jaipur',tag:'Best seller',d:'1 day · 9–10 hrs',days:1,p:2200,img:['amber','hawa','jalmahal','albert','patrika'],pl:['Amber Fort','Jal Mahal','Hawa Mahal','City Palace','Jantar Mantar','Albert Hall','Birla Mandir','Patrika Gate'],it:[['Morning','Hotel pickup, Jal Mahal photo stop, Amber Fort (allow 2–3 hrs)'],['Afternoon','Hawa Mahal, City Palace, Jantar Mantar in the walled city'],['Evening','Albert Hall, Patrika Gate, Birla Mandir aarti, drop at hotel']],pop:1},
+ {id:'jaipur-half',n:'Half-Day Pink City Ride',cat:'jaipur',tag:'Quick',d:'4–5 hrs',days:.5,p:1400,img:['hawa','citypalace','jantar','johari'],pl:['Hawa Mahal','City Palace','Jantar Mantar','Johari Bazaar'],it:[['Start','Pickup from hotel or station'],['Old city','Hawa Mahal, City Palace and Jantar Mantar on foot'],['Bazaar','Johari and Bapu Bazaar for jewellery, textiles, mojaris']],pop:3},
+ {id:'jaipur-sunset',n:'Forts & Nahargarh Sunset',cat:'jaipur',tag:'Sunset',d:'6 hrs · afternoon',days:.5,p:1800,img:['nahargarh','amber','jalmahal'],pl:['Amber Fort','Jaigarh Fort','Nahargarh Fort','Jal Mahal'],it:[['2 pm','Amber Fort and the Jaigarh cannon'],['5 pm','Drive up the Aravalli ridge to Nahargarh'],['Sunset','City view from the fort walls, Jal Mahal lit up on the way back']],pop:4},
+ {id:'jaipur-2day',n:'Royal Jaipur in 2 Days',cat:'jaipur',tag:'Relaxed',d:'2 days',days:2,p:4200,img:['citypalace','amber','birla','patrika'],pl:['Amber','Jaigarh','Nahargarh','City Palace','Hawa Mahal','Albert Hall','Birla Mandir','Galta Ji'],it:[['Day 1','Amber, Jaigarh, Nahargarh, Jal Mahal and sunset'],['Day 2','City Palace, Hawa Mahal, Jantar Mantar, Albert Hall, Birla Mandir, bazaars']],pop:5},
+ {id:'pushkar',n:'Ajmer & Pushkar Day Trip',cat:'god',tag:'Darshan',d:'1 day · 300 km',days:1,p:3800,img:['pushkar'],pl:['Ajmer Sharif Dargah','Ana Sagar Lake','Pushkar Brahma Temple','Pushkar Ghats'],it:[['Early','Leave Jaipur at 7 am (2.5 hrs)'],['Ajmer','Ajmer Sharif Dargah and Ana Sagar'],['Pushkar','Brahma Temple, ghats and evening aarti, return by night']],pop:6},
+ {id:'khatu',n:'Khatu Shyam & Salasar Darshan',cat:'god',tag:'Darshan',d:'1 day · 380 km',days:1,p:4000,img:['birla'],pl:['Khatu Shyam Ji','Salasar Balaji'],it:[['Morning','Jaipur to Khatu Shyam Ji (2 hrs) for darshan'],['Afternoon','Salasar Balaji darshan'],['Night','Return to Jaipur']],pop:9},
+ {id:'agra',n:'Jaipur to Agra Same Day',cat:'raj',tag:'Taj Mahal',d:'1 day · 480 km',days:1,p:5500,img:['agra'],pl:['Abhaneri stepwell','Fatehpur Sikri','Taj Mahal','Agra Fort'],it:[['5 am','Depart Jaipur, stop at Abhaneri Chand Baori'],['Midday','Taj Mahal and Agra Fort'],['Evening','Return to Jaipur or drop in Agra']],pop:7},
+ {id:'golden',n:'Golden Triangle Tour',cat:'raj',tag:'4 days',d:'4 days · Delhi–Agra–Jaipur',days:4,p:14500,img:['agra','hawa','amber'],pl:['Delhi','Agra','Taj Mahal','Fatehpur Sikri','Jaipur'],it:[['Day 1','Delhi sightseeing'],['Day 2','Drive to Agra, Taj Mahal and Agra Fort'],['Day 3','Fatehpur Sikri, Abhaneri, arrive Jaipur'],['Day 4','Jaipur sightseeing and drop']],pop:2},
+ {id:'rajasthan',n:'Royal Rajasthan Circuit',cat:'raj',tag:'7 days',d:'7 days · 4 cities',days:7,p:29000,img:['jodhpur','jaisalmer','udaipur','hawa'],pl:['Jaipur','Jodhpur','Jaisalmer','Sam sand dunes','Udaipur'],it:[['Day 1','Jaipur sightseeing'],['Day 2','To Jodhpur, Mehrangarh Fort'],['Day 3–4','Jaisalmer fort, havelis, desert camp at Sam'],['Day 5–6','Udaipur: City Palace, Lake Pichola, boat ride'],['Day 7','Drive back to Jaipur or drop at Udaipur']],pop:8},
+ {id:'udaipur',n:'Udaipur Lakes Getaway',cat:'raj',tag:'3 days',d:'3 days',days:3,p:13000,img:['udaipur'],pl:['Chittorgarh Fort','City Palace Udaipur','Lake Pichola','Sajjangarh'],it:[['Day 1','Jaipur to Udaipur via Chittorgarh Fort'],['Day 2','City Palace, Saheliyon ki Bari, Pichola boat, Sajjangarh sunset'],['Day 3','Return to Jaipur']],pop:10},
+ {id:'ranthambore',n:'Ranthambore Tiger Safari',cat:'wild',tag:'Wildlife',d:'2 days',days:2,p:7500,img:['tiger'],pl:['Ranthambore National Park','Ranthambore Fort','Trinetra Ganesh'],it:[['Day 1','Drive to Sawai Madhopur (3.5 hrs), evening safari'],['Day 2','Morning safari, Ranthambore Fort, back to Jaipur']],pop:11,ex:'Safari permits and jeep or canter seats are extra and are booked on the forest department site.'},
+ {id:'airport',n:'Airport / Railway Transfer',cat:'trans',tag:'24 × 7',d:'One way · within Jaipur',days:.2,p:600,img:['patrika'],pl:['Jaipur Airport','Jaipur Junction','Sindhi Camp bus stand','Any hotel'],it:[['Any time','Driver waits with your name; luggage help included']],pop:12}];
+const PLACES=[
+ {n:'Hawa Mahal',img:'hawa',t:'Palace of Winds, 953 jharokha windows',h:1},{n:'Amber Fort',img:'amber',t:'Hilltop fort-palace above Maota Lake',h:3},
+ {n:'City Palace',img:'citypalace',t:'Royal residence, courtyards and museum',h:2},{n:'Jal Mahal',img:'jalmahal',t:'The water palace on Man Sagar Lake',h:.5},
+ {n:'Jantar Mantar',img:'jantar',t:'UNESCO stone observatory',h:1},{n:'Nahargarh Fort',img:'nahargarh',t:'Sunset views over the whole city',h:2},
+ {n:'Albert Hall Museum',img:'albert',t:'Indo-Saracenic museum, lit at night',h:1.5},{n:'Patrika Gate',img:'patrika',t:'The most colourful photo stop in Jaipur',h:.5},
+ {n:'Birla Mandir',img:'birla',t:'White marble Laxmi-Narayan temple',h:.7},{n:'Johari Bazaar',img:'johari',t:'Jewellery, textiles and street food',h:1.5}];
+const RV=[
+ {n:'Munish Arora',m:'Local Guide · 3 months ago',t:"Positive, honest with a lot of patience. Take good care of each and every passenger of it's cab as per their taste, choice and requirement. Not after money. Very reasonable. Want to cover maximum tourist places himself in a day. Very deep knowledge of Jaipur.",g:['honesty']},
+ {n:'Jyoti Sharma',m:'10 months ago',t:'Best travel services all around the jajpur city. We had travelled with Mr. Dinesh ; it was the best experience, he is having all the knowledge of best routs and provides best possible services with genuine price. I would like to highly recomend Ganesh Travels services.',g:['jaipur visit'],o:'🙏 thank you so much sir'},
+ {n:'Luca Fenotti',m:'11 months ago',t:'Dinesh accompanied us for two days in Jaipur. We had a great time with him; he was friendly, helpful, and honest. The price was low, and the service was excellent and fast. Thanks again 😊😊',tr:'Translated by Google from Italian',g:['honesty']},
+ {n:'sindhushree sureshkumar',m:'a month ago',t:'Excellent and very polite driver who helps to shows all the places in jaipur with good care.',g:['driver','polite behaviour']},
+ {n:'k sheetal',m:'Local Guide · 2 months ago',t:'Jaipur day sightseeing ke liye humne taxi service li thi aur hamara experience bahut hi achha raha. Mr. Dinesh ji bahut hi humble, polite aur helpful nature ke hain. Unhone hume Jaipur ke almost saare important sightseeing places cover …',g:['jaipur visit']},
+ {n:'Nitish Rikhye',m:'11 months ago',t:'Very good service by Mr. Dinesh. Pleasant ride and polite behaviour',g:['polite behaviour'],o:'Thank you bhaiya'},
+ {n:'shubham Gujjar',m:'2 months ago',t:'Very nice service bahut badhiya ghumaya acchi jankari Di Jaipur ke bare mein bahut achcha corporate Kiya hamen hamari family ko inhone bahut achcha tour karvaya ino ke pass mein sabhi prakar ki gadiyan uplabdh hai',g:['jaipur visit']},
+ {n:'Hasmat Ali',m:'4 months ago',t:'He was such a good man and very honest person about the city tour of Jaipur',g:['honesty']},
+ {n:'shakshi handa',m:'a year ago',t:'Very polite driver. Good Service',g:['driver'],o:'Thank you mam'},
+ {n:'manjeet singh Rathore',m:'11 months ago',t:'Best cab service in Jaipur',g:[],o:'🙏 thank you bhaiya'},
+ {n:'Rajat Tiwari',m:'a year ago',t:'We had a wonderfull experience with Ganesh Travels jaipur.',g:[],o:'Thank you sir'},
+ {n:'Anil Yadav',m:'2 months ago',t:'Nice drive expert and familiar driver thanks Dinesh ji',g:['driver']},
+ {n:'DILIP KUMAR',m:'a month ago',t:'Jaipur Pink city cab tour. Driver was very good',g:['driver']},
+ {n:'Jayprakash Sharma',m:'8 months ago',t:'Excellent service provided by Ganesh travels',g:[]},
+ {n:'Stephane Le Druillennec',m:'10 months ago',t:'Excellent service',tr:'Translated by Google from French',g:[],o:'Thank you sir, 🙂'},
+ {n:'Dnyanesh Gawande',m:'Local Guide · 11 months ago',t:'Very nice service!!',g:[],o:'🙏 thank you sir'}];
+const FAQ=[['Is the fare per person or per car?','Per car. One fare covers everyone in the car, so families and groups save a lot.'],['What does the fare include?','Car, driver, fuel and driver allowance. Monument tickets, parking and tolls outside Jaipur are paid at actuals.'],['Can I change the plan during the day?','Yes. Add or skip places on the way — just tell the driver. Extra hours or kilometres are charged fairly.'],['Do you pick up from the airport at night?','Yes, we are open 24 hours, including early-morning flights and late trains.'],['How do I pay?','Cash or UPI to the driver. For multi-day tours a small advance confirms the booking.'],['Will the driver speak English?','Our drivers speak Hindi and working English; tell us if you need a licensed guide too.']];
+
+const pk=id=>PK.find(p=>p.id===id),cab=id=>CABS.find(c=>c.id===id)||CABS[0];
+const fare=(p,c)=>Math.round(p.p*cab(c).x/50)*50;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return '';const[y,m,d]=s.split('-');return new Date(+y,m-1,+d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+let saved=store.get('saved',[]).filter(pk),bag=store.get('bag',[]).filter(b=>pk(b.p)),plan=store.get('plan',[]);
+const counts=()=>{$$('.sCount').forEach(e=>{e.textContent=saved.length;e.dataset.n=saved.length});$$('.bCount,.tabs em').forEach(e=>{e.textContent=bag.length;e.dataset.n=bag.length})};
+
+/* navigation */
+const NAV=[['home','Home','home'],['packages','Packages','pack'],['cabs','Cabs','car'],['places','Custom tour','route'],['reviews','Reviews','star'],['about','About','lotus'],['contact','Contact','pin']];
+$('#nav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}" data-h="${h}">${n}</a>`).join('')+`<a href="#book" data-h="book" >Book now</a>`;
+$('#drawerNav').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font:400 20px Marcellus,serif">Menu</b><button class="rm" data-close aria-label="Close menu" style="color:inherit">${ico('x')}</button></div>`+[...NAV,['book','Book a cab','cal'],['trip','Trip bag','bag'],['saved','Saved','heart']].map(([h,n,i])=>`<a href="#${h}" data-h="${h}">${ico(i)}${n}</a>`).join('')+`<a class="btn bw" href="https://wa.me/${PH}" style="margin-top:auto;justify-content:center;color:#fff">${ico('wa')}WhatsApp 063754 30250</a>`;
+$('#tabs').innerHTML=[['home','Home','home'],['packages','Packages','pack'],['cabs','Cabs','car'],['reviews','Reviews','star'],['trip','Trip','bag']].map(([h,n,i])=>`<a href="#${h}" data-h="${h}">${ico(i)}${n}${h==='trip'?'<em data-n="0">0</em>':''}</a>`).join('');
+const drawer=$('#drawer');
+$('#menuBtn').addEventListener('click',()=>drawer.classList.add('open'));
+drawer.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a'))drawer.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer.classList.remove('open')});
+
+/* cards */
+const card=p=>`<article class="pc"><a href="#p-${p.id}" class="ph" aria-label="${esc(p.n)}"><img src="img/${p.img[0]}.webp" alt="" loading="lazy"><span class="tag">${esc(p.tag)}</span><span class="dur">${ico('clock')}${esc(p.d)}</span></a><button class="hb ${saved.includes(p.id)?'on':''}" data-save="${p.id}" aria-label="Save ${esc(p.n)}" aria-pressed="${saved.includes(p.id)}">${ico('heart')}</button><div class="bd"><h3><a href="#p-${p.id}" style="text-decoration:none">${esc(p.n)}</a></h3><div class="pl">${p.pl.slice(0,4).map(esc).join(' · ')}${p.pl.length>4?' +'+(p.pl.length-4)+' more':''}</div><div class="ft"><div class="pr"><small>from</small>${inr(p.p)}</div><button class="btn bp mini" data-add="${p.id}">${ico('bag')}Add</button></div></div></article>`;
+const catBtns=(el,cur)=>{el.innerHTML=CATS.map(c=>`<button type="button" class="cat ${c.id===cur?'on':''}" data-cat="${c.id}"><i>${ico(c.i)}</i>${c.n}</button>`).join('')};
+const opt=(sel,list,val)=>{sel.innerHTML=list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');if(val)sel.value=val};
+const pkOpts=[...PK.map(p=>[p.id,p.n]),['custom','Custom tour (I will tell you the places)']];
+const cabOpts=CABS.map(c=>[c.id,`${c.n} · ${c.seats} seats`]);
+
+/* home */
+catBtns($('#homeCats'),'');
+$('#homeCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){pkState.cat=b.dataset.cat;location.hash='packages'}});
+const renderHome=()=>{$('#homePk').innerHTML=PK.filter(p=>['jaipur-full','golden','jaipur-half','jaipur-sunset'].includes(p.id)).sort((a,b)=>a.pop-b.pop).map(card).join('')};
+$('#homePlaces').innerHTML=PLACES.map(p=>`<a class="plc" href="#places" data-pl="${esc(p.n)}"><img src="img/${p.img}.webp" alt="${esc(p.n)}" loading="lazy"><span>${esc(p.n)}<small>${esc(p.t)}</small></span></a>`).join('');
+$('#homePlaces').addEventListener('click',e=>{const a=e.target.closest('[data-pl]');if(a&&!plan.includes(a.dataset.pl)){plan.push(a.dataset.pl);store.set('plan',plan);toast(a.dataset.pl+' added to custom tour')}});
+$$('[data-sc]').forEach(b=>b.addEventListener('click',()=>{const s=$('#homePlaces');s.scrollBy({left:+b.dataset.sc*(s.clientWidth*.8),behavior:'smooth'})}));
+const COLORS=['#d9607d','#5b1132','#f0a43a','#8f7aa8','#c0405f','#b86e08'];
+const rvCard=r=>`<article class="rv"><div class="who"><span class="av" style="background:${COLORS[r.n.length%6]}">${esc(r.n[0].toUpperCase())}</span><span><b>${esc(r.n)}</b><small>${esc(r.m)}</small></span></div><div class="stars">★★★★★</div><p>${esc(r.t)}</p>${r.tr?`<span class="tr">${esc(r.tr)}</span>`:''}${r.o?`<div class="own"><b>Owner:</b> ${esc(r.o)}</div>`:''}</article>`;
+$('#homeRv').innerHTML=RV.slice(0,3).map(rvCard).join('');
+const rot=['Hawa Mahal','Amber Fort','Jal Mahal','Nahargarh','Pushkar','Udaipur','the Taj Mahal'];let ri=0;
+setInterval(()=>{if(document.hidden)return;ri=(ri+1)%rot.length;$('#rot').innerHTML=`<span>${esc(rot[ri])}</span>`},2600);
+
+/* quick form */
+opt($('#qPkg'),pkOpts,'jaipur-full');opt($('#qCab'),cabOpts,'sedan');$('#qDate').min=today();
+$('#quick').addEventListener('submit',e=>{e.preventDefault();const v=$('#qPkg').value;if(v==='custom'){location.hash='places';return}
+ pdState={cab:$('#qCab').value,date:$('#qDate').value,pax:$('#qPax').value};location.hash='p-'+v});
+
+/* packages */
+const pkState={cat:'all',q:'',sort:'pop'};
+const renderPk=()=>{catBtns($('#pkCats'),pkState.cat);const q=pkState.q.toLowerCase();
+ let l=PK.filter(p=>(pkState.cat==='all'||p.cat===pkState.cat)&&(!q||(p.n+' '+p.pl.join(' ')).toLowerCase().includes(q)));
+ l.sort({pop:(a,b)=>a.pop-b.pop,low:(a,b)=>a.p-b.p,high:(a,b)=>b.p-a.p,days:(a,b)=>a.days-b.days}[pkState.sort]);
+ $('#pkCount').textContent=l.length+' package'+(l.length===1?'':'s');
+ $('#pkGrid').innerHTML=l.length?l.map(card).join(''):`<div class="empty" style="grid-column:1/-1">${ico('route')}<p>No package matches. Try another word, or <a href="#places">build a custom tour</a>.</p></div>`};
+$('#pkCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){pkState.cat=b.dataset.cat;renderPk()}});
+$('#pkQ').addEventListener('input',e=>{pkState.q=e.target.value;renderPk()});
+$('#pkSort').addEventListener('change',e=>{pkState.sort=e.target.value;renderPk()});
+
+/* package detail */
+let pdState={};
+const renderPd=id=>{const p=pk(id);if(!p){location.hash='packages';return}
+ const s=Object.assign({cab:'sedan',date:'',pax:2},pdState);pdState={};
+ $('#pkgBody').innerHTML=`<div class="ptop"><div class="wrap"><div class="crumb"><a href="#home">Home</a> › <a href="#packages">Packages</a> › ${esc(p.n)}</div><h1>${esc(p.n)}</h1><p>${esc(p.d)} · ${esc(p.pl.slice(0,5).join(', '))}</p></div></div>
+ <div class="band"><div class="wrap pd"><div>
+  <div class="gal"><img id="galImg" src="img/${p.img[0]}.webp" alt="${esc(p.n)}"></div>
+  ${p.img.length>1?`<div class="thumbs">${p.img.map((m,i)=>`<button type="button" class="${i?'':'on'}" data-g="${m}" aria-label="Photo ${i+1}"><img src="img/${m}.webp" alt=""></button>`).join('')}</div>`:''}
+  <div class="facts"><span class="chip">${ico('clock')}${esc(p.d)}</span><span class="chip">${ico('pin')}Pickup anywhere in Jaipur</span><span class="chip">${ico('shield')}Fixed fare</span></div>
+  <div class="box"><h3>Places covered</h3><ul class="inc">${p.pl.map(x=>`<li>${ico('fort')}${esc(x)}</li>`).join('')}</ul></div>
+  <div class="box"><h3>Plan for the day</h3><ol class="itin">${p.it.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol></div>
+  <div class="box"><h3>Included</h3><ul class="inc"><li>${ico('check')}AC car with driver</li><li>${ico('check')}Fuel and driver allowance</li><li>${ico('check')}Pickup and drop</li><li>${ico('check')}Flexible stops on the way</li></ul>
+   <h3 style="margin-top:16px">Not included</h3><ul class="inc no"><li>${ico('x')}Monument and museum tickets</li><li>${ico('x')}Parking and outside-Jaipur tolls</li><li>${ico('x')}Meals and guide fees</li>${p.ex?`<li>${ico('x')}${esc(p.ex)}</li>`:''}</ul></div>
+ </div>
+ <aside class="buy"><b style="font-size:18px">Choose your car</b>
+  <div class="cabPick">${CABS.map(c=>`<label><input type="radio" name="pdCab" value="${c.id}" ${c.id===s.cab?'checked':''}><b>${esc(c.n)}</b><span>${c.seats} seats · ${inr(fare(p,c.id))}</span></label>`).join('')}</div>
+  <div class="fld"><label for="pdDate">${ico('cal')}Travel date</label><input type="date" id="pdDate" min="${today()}" value="${esc(s.date)}"></div>
+  <div class="fld"><label for="pdPax">${ico('user')}Travellers</label><input type="number" id="pdPax" min="1" max="40" value="${esc(s.pax)}" inputmode="numeric"></div>
+  <p class="err" id="pdErr"></p>
+  <div class="total"><span class="note">Estimated fare<br>per car</span><span class="pr" id="pdTot"></span></div>
+  <button class="btn bp" type="button" id="pdAdd">${ico('bag')}Add to trip bag</button>
+  <a class="btn bw" id="pdWa" href="#">${ico('wa')}Book on WhatsApp</a>
+  <button class="btn bo" type="button" data-save="${p.id}" aria-pressed="${saved.includes(p.id)}">${ico('heart')}<span>${saved.includes(p.id)?'Saved':'Save for later'}</span></button>
+  <p class="note" style="margin:0">Guide fare. Final price confirmed on WhatsApp.</p>
+ </aside></div></div>`;
+ const upd=()=>{const c=$('[name=pdCab]:checked').value,pax=+$('#pdPax').value||1;let t=fare(p,c);$('#pdTot').textContent=inr(t);
+  $('#pdErr').textContent=pax>cab(c).seats?`${cab(c).n} seats ${cab(c).seats}. For ${pax} people pick a bigger car.`:'';
+  $('#pdWa').href=wa(`Namaste Dinesh ji 🙏\nI want to book: ${p.n}\nCar: ${cab(c).n}\nDate: ${fmtD($('#pdDate').value)||'to be decided'}\nTravellers: ${pax}\nEstimated fare: ${inr(t)}\nPlease confirm availability.`)};
+ $('#pkgBody').addEventListener('change',upd);$('#pkgBody').addEventListener('input',upd);upd();
+ $$('[data-g]').forEach(b=>b.addEventListener('click',()=>{$('#galImg').src='img/'+b.dataset.g+'.webp';$$('[data-g]').forEach(x=>x.classList.toggle('on',x===b))}));
+ $('#pdAdd').addEventListener('click',()=>{const c=$('[name=pdCab]:checked').value,pax=+$('#pdPax').value||1;
+  if(pax>cab(c).seats){$('#pdErr').textContent='Pick a car with enough seats first.';return}
+  bag.push({p:p.id,c,d:$('#pdDate').value,x:pax});store.set('bag',bag);counts();toast('Added to your trip bag')});
+};
+
+/* saving & adding (delegated) */
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-save]');if(s){const id=s.dataset.save,i=saved.indexOf(id);i<0?saved.push(id):saved.splice(i,1);store.set('saved',saved);
+  $$(`[data-save="${id}"]`).forEach(b=>{const on=saved.includes(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const t=b.querySelector('span');if(t)t.textContent=on?'Saved':'Save for later'});
+  counts();toast(i<0?'Saved':'Removed from saved');if(location.hash==='#saved')renderSaved();return}
+ const a=e.target.closest('[data-add]');if(a){bag.push({p:a.dataset.add,c:'sedan',d:'',x:2});store.set('bag',bag);counts();toast('Added to trip bag — choose car and date there')}
+});
+
+/* cabs */
+const cabArt=c=>`<svg viewBox="0 0 240 110" aria-hidden="true"><ellipse cx="120" cy="98" rx="104" ry="8" fill="#5b11321f"/>${c.id==='tempo'?`<path d="M14 82V30q0-12 12-12h150q14 0 22 12l24 30q8 4 8 14v8z" fill="${c.c}"/><path d="M30 28h28v22H30zM66 28h28v22H66zM102 28h28v22h-28zM138 28h30v22h-30zM176 28h8l20 22h-28z" fill="#fff4f6"/>`:c.id==='sedan'?`<path d="M12 80q0-16 18-18l36-4 30-26q6-5 14-5h44q10 0 18 7l26 24q26 3 28 16v6z" fill="${c.c}"/><path d="M104 34h28v22H82zM140 34h14q6 0 10 4l16 18h-40z" fill="#fff4f6"/>`:`<path d="M12 80V60q0-8 10-9l40-5 24-22q6-5 14-5h72q10 0 16 6l20 22q20 2 22 14v19z" fill="${c.c}"/><path d="M92 28h36v22H76zM136 28h36v22h-36zM180 28h4q6 0 10 5l14 17h-28z" fill="#fff4f6"/>`}<rect x="18" y="66" width="12" height="6" rx="2" fill="#f0a43a"/><circle cx="62" cy="84" r="15" fill="#2a0c18"/><circle cx="62" cy="84" r="6" fill="#f0a43a"/><circle cx="186" cy="84" r="15" fill="#2a0c18"/><circle cx="186" cy="84" r="6" fill="#f0a43a"/></svg>`;
+$('#cabGrid').innerHTML=CABS.map(c=>`<article class="cb"><div class="art">${cabArt(c)}</div><div class="bd"><h3>${esc(c.n)}</h3><span class="note" style="margin-top:-6px">${esc(c.m)}</span><div class="spec"><span>${ico('seat')}${c.seats} seats</span><span>${ico('bag')}${c.bags} bags</span><span>${ico('fuel')}AC</span></div><table class="rates"><tr><td>Jaipur local, 8 hrs / 80 km</td><td>${inr(c.day)}</td></tr><tr><td>Outstation per km</td><td>₹${c.km}/km</td></tr><tr><td>Airport / railway drop</td><td>${inr(600*c.x)}</td></tr></table><a class="btn bp" href="#book" data-cabbook="${c.id}">${ico('cal')}Book ${esc(c.n)}</a></div></article>`).join('');
+$('#cabGrid').addEventListener('click',e=>{const a=e.target.closest('[data-cabbook]');if(a)$('#bCab').value=a.dataset.cabbook});
+opt($('#cCab'),cabOpts,'sedan');
+const calc=()=>{const c=cab($('#cCab').value),d=Math.max(1,+$('#cDays').value||1),km=Math.max(+$('#cKm').value||0,250*d),da=300*d;
+ $('#cOut').textContent=inr(km*c.km+da);$('#cNote').textContent=`${km.toLocaleString('en-IN')} km × ₹${c.km} + driver allowance ${inr(da)}`};
+$('#calc').addEventListener('input',calc);$('#calc').addEventListener('submit',e=>e.preventDefault());calc();
+
+/* places / custom tour */
+const renderPlaces=()=>{$('#plGrid').innerHTML=PLACES.map(p=>{const on=plan.includes(p.n);return `<article class="pk ${on?'on':''}"><div class="ph"><img src="img/${p.img}.webp" alt="${esc(p.n)}" loading="lazy"></div><div class="bd"><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><span class="note">${ico('clock')} about ${p.h<1?Math.round(p.h*60)+' min':p.h+' hrs'}</span><button class="btn bo mini addP" type="button" data-pp="${esc(p.n)}" aria-pressed="${on}">${ico(on?'check':'route')}${on?'Added':'Add to my tour'}</button></div></article>`}).join('');
+ const hrs=plan.reduce((s,n)=>s+((PLACES.find(p=>p.n===n)||{}).h||0),0)+(plan.length?plan.length*.4:0);
+ $('#planTxt').innerHTML=plan.length?`<b>${plan.length} place${plan.length>1?'s':''}</b> · about ${Math.ceil(hrs)} hrs · ${hrs>5?'full day':'half day'}`:'No places picked yet — tap “Add to my tour”';
+ $('#planWa').href=wa(`Namaste Dinesh ji 🙏\nI want a custom Jaipur tour covering:\n${plan.map(n=>'• '+n).join('\n')||'• (places to discuss)'}\nApprox. ${Math.ceil(hrs)} hrs. Please send the fare.`)};
+$('#plGrid').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const n=b.dataset.pp,i=plan.indexOf(n);i<0?plan.push(n):plan.splice(i,1);store.set('plan',plan);renderPlaces()});
+$('#planClear').addEventListener('click',()=>{plan=[];store.set('plan',plan);renderPlaces()});
+
+/* reviews */
+let rvTag='all';const TAGS=['all','jaipur visit','polite behaviour','honesty','driver'];
+const renderRv=()=>{$('#rvTags').innerHTML=TAGS.map(t=>`<button type="button" class="chip" data-tag="${t}" style="border:0;cursor:pointer;min-height:40px;${t===rvTag?'background:var(--pink);color:#fff':''}">${t==='all'?'All reviews':t}</button>`).join('');
+ $('#rvGrid').innerHTML=RV.filter(r=>rvTag==='all'||r.g.includes(rvTag)).map(rvCard).join('')};
+$('#rvTags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(b){rvTag=b.dataset.tag;renderRv()}});
+$('#faq').innerHTML=FAQ.map(([q,a],i)=>`<details class="q" ${i?'':'open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+/* booking */
+opt($('#bPkg'),pkOpts,'jaipur-full');opt($('#bCab'),cabOpts,'sedan');$('#bDate').min=today();
+const draft=store.get('draft',{});['bName','bPhone','bPick','bNote'].forEach(k=>{if(draft[k])$('#'+k).value=draft[k]});
+const bMsg=()=>{const v=k=>$('#'+k).value.trim(),p=pk(v('bPkg'));
+ return `Namaste Dinesh ji 🙏\nBooking request — Jaipur Pink City Cab Tour\n\nName: ${v('bName')||'-'}\nMobile: ${v('bPhone')||'-'}\nTour: ${p?p.n:'Custom tour'}\nCar: ${cab(v('bCab')).n}\nTravellers: ${v('bPax')||'-'}\nDate: ${fmtD(v('bDate'))||'-'}\nPickup time: ${v('bTime')||'-'}\nPickup point: ${v('bPick')||'-'}${p?`\nEstimated fare: ${inr(fare(p,v('bCab')))}`:''}${v('bNote')?`\nNote: ${v('bNote')}`:''}\n\nPlease confirm. Thank you!`};
+const bUpd=()=>{const m=bMsg();$('#bMsg').textContent=m;$('#bWa').href=wa(m);$('#bSms').href='sms:+'+PH+'?body='+encodeURIComponent(m);
+ store.set('draft',{bName:$('#bName').value,bPhone:$('#bPhone').value,bPick:$('#bPick').value,bNote:$('#bNote').value})};
+$('#bkForm').addEventListener('input',bUpd);$('#bkForm').addEventListener('change',bUpd);
+$('#bkForm').addEventListener('submit',e=>{e.preventDefault();const er=[];if(!$('#bName').value.trim())er.push('your name');if(!/^\+?\d[\d\s-]{8,}$/.test($('#bPhone').value.trim()))er.push('a valid mobile number');if(!$('#bDate').value)er.push('the date');if(!$('#bPick').value.trim())er.push('pickup point');
+ $('#bErr').textContent=er.length?'Please add '+er.join(', ')+'.':'';bUpd();if(!er.length){toast('Message ready — tap Send on WhatsApp');$('#bWa').focus()}});
+$('#bReset').addEventListener('click',()=>{$('#bkForm').reset();$('#bErr').textContent='';bUpd()});
+$('#bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bMsg());toast('Message copied')}catch(e){toast('Copy blocked — select the text and copy')}});
+bUpd();
+
+/* trip bag */
+const renderBag=()=>{counts();
+ if(!bag.length){$('#bagList').innerHTML=`<div class="empty">${ico('bag')}<p>Your trip bag is empty.</p><a class="btn bp" href="#packages">Browse packages</a></div>`;$('#bagSum').innerHTML=`<b>Need help choosing?</b><p class="note" style="margin:0">Message us your dates and group size, we will suggest a plan.</p><a class="btn bw" href="https://wa.me/${PH}">${ico('wa')}Ask on WhatsApp</a>`;return}
+ $('#bagList').innerHTML=bag.map((b,i)=>{const p=pk(b.p);return `<div class="bagI"><img src="img/${p.img[0]}.webp" alt=""><div><b>${esc(p.n)}</b><div class="meta">${esc(p.d)}</div><div class="qty"><select data-bi="${i}" data-k="c" aria-label="Car">${CABS.map(c=>`<option value="${c.id}" ${c.id===b.c?'selected':''}>${esc(c.n)}</option>`).join('')}</select><input type="date" data-bi="${i}" data-k="d" value="${esc(b.d)}" min="${today()}" aria-label="Date"><input type="number" data-bi="${i}" data-k="x" value="${esc(b.x)}" min="1" max="40" style="width:76px" aria-label="Travellers"></div><div class="pr" style="font-size:18px;margin-top:6px">${inr(fare(p,b.c))}</div></div><button class="rm" data-rm="${i}" aria-label="Remove ${esc(p.n)}">${ico('x')}</button></div>`}).join('');
+ const tot=bag.reduce((s,b)=>s+fare(pk(b.p),b.c),0);
+ const msg=`Namaste Dinesh ji 🙏\nI'd like to book these trips:\n\n${bag.map((b,i)=>`${i+1}. ${pk(b.p).n}\n   Car: ${cab(b.c).n} · ${b.x} travellers · ${fmtD(b.d)||'date TBD'} · ${inr(fare(pk(b.p),b.c))}`).join('\n')}\n\nEstimated total: ${inr(tot)}\nPlease confirm availability.`;
+ $('#bagSum').innerHTML=`<b style="font-size:18px">Trip summary</b>${bag.map(b=>`<div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span>${esc(pk(b.p).n)}</span><b>${inr(fare(pk(b.p),b.c))}</b></div>`).join('')}<div class="total"><span class="note">Estimated total</span><span class="pr">${inr(tot)}</span></div><a class="btn bw" href="${esc(wa(msg))}">${ico('wa')}Send booking on WhatsApp</a><button class="btn bo" type="button" id="bagClear">Empty bag</button><p class="note" style="margin:0">Pay later — cash or UPI to the driver. Final fare confirmed on WhatsApp.</p>`;
+ $('#bagClear').addEventListener('click',()=>{bag=[];store.set('bag',bag);renderBag()})};
+$('#bagList').addEventListener('change',e=>{const t=e.target;if(t.dataset.bi==null)return;bag[+t.dataset.bi][t.dataset.k]=t.dataset.k==='x'?(+t.value||1):t.value;store.set('bag',bag);renderBag()});
+$('#bagList').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){bag.splice(+r.dataset.rm,1);store.set('bag',bag);renderBag();toast('Removed')}});
+const renderSaved=()=>{const l=saved.map(pk).filter(Boolean);$('#savedGrid').innerHTML=l.length?l.map(card).join(''):`<div class="empty" style="grid-column:1/-1">${ico('heart')}<p>Tap the heart on any package to keep it here.</p><a class="btn bp" href="#packages">Browse packages</a></div>`};
+
+/* router */
+const route=()=>{let h=(location.hash||'#home').slice(1);let v=h;if(h.startsWith('p-'))v='pkg';if(!$('#v-'+v)){h=v='home'}
+ $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ const key=v==='pkg'?'packages':h;$$('[data-h]').forEach(a=>a.classList.toggle('on',a.dataset.h===key));
+ if(v==='home')renderHome();if(v==='packages')renderPk();if(v==='pkg')renderPd(h.slice(2));if(v==='places')renderPlaces();if(v==='reviews')renderRv();if(v==='trip')renderBag();if(v==='saved')renderSaved();
+ if(v==='book'){const p=$('#bPkg');if(bag.length&&!draft.bPkg){}bUpd()}
+ document.title=(v==='home'?'':($('#v-'+v).dataset.title+' · '))+'Jaipur Pink City Cab Tour';window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);
+$('#yr').textContent=new Date().getFullYear();counts();route();
+}
+</script>
+</body>
+</html>
